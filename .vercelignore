@@ -1,0 +1,6 @@
+assets/reference/
+test-results/
+tests/
+.env*
+AGENTS.md
+*.tsbuildinfo

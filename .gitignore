@@ -1,0 +1,12 @@
+node_modules/
+.next/
+.env*.local
+*.tsbuildinfo
+test-results/
+*.log
+
+.env*
+.vercel/
+assets/reference/
+AGENTS.md
+next-env.d.ts
