@@ -1,56 +1,82 @@
-import {test,expect} from '@playwright/test';
-test.use({channel:'chrome',reducedMotion:'reduce'});
-test('responsive recruiter navigation, case studies, guide and terminal',async({page,context})=>{
- test.setTimeout(120000);
- const errors:string[]=[];page.on('pageerror',e=>errors.push(e.message));
- await page.goto('http://127.0.0.1:3000');
- for(const width of [360,390,768,1024,1440]){
-  await page.setViewportSize({width,height:900});
-  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);
-  if(width===390||width===1440)await page.screenshot({path:'test-results/hero-'+width+'.png'});
-  if(width===360){await page.getByRole('button',{name:'Toggle navigation'}).click();await page.locator('nav').getByRole('link',{name:'Projects',exact:true}).click();await expect(page).toHaveURL(/#projects$/);await page.locator('.brand').first().click()}
- }
- await expect(page.locator('#contact a[href^="mailto:"]')).toHaveAttribute('href','mailto:vasanthprabhu24@gmail.com');
- for(const section of ['#home','#contact']){
-  await expect(page.locator(section).getByRole('link',{name:'GitHub'})).toHaveAttribute('href','https://github.com/vasanthh45');
-  await expect(page.locator(section).getByRole('link',{name:'LinkedIn'})).toHaveAttribute('href','https://www.linkedin.com/in/vasanth-cse/');
- }
- await page.getByText('Explore My Work',{exact:true}).click();
- await expect(page.locator('article')).toHaveCount(3);
- for(const summary of await page.locator('summary').all()){await summary.click();await expect(summary.locator('..')).toHaveAttribute('open','')}
- await page.getByRole('button',{name:'Recall@5'}).click();await expect(page.locator('.compare')).toContainText('70%');
- await page.locator('.preview').getByRole('button',{name:'Practice',exact:true}).click();await expect(page.locator('.project2 .preview')).toContainText('personalized practice questions');
- const repos=page.getByRole('link',{name:'View GitHub Repository'});
- for(const [i,slug] of ['JARVIS-AI-Voice-Assistant','SmartDocs','teachback-ai'].entries()){
-  await expect(repos.nth(i)).toHaveAttribute('href','https://github.com/vasanthh45/'+slug);
-  await expect(repos.nth(i)).toHaveAttribute('target','_blank');
-  await expect(repos.nth(i)).toHaveAttribute('rel','noopener noreferrer');
- }
- for(const label of ['Search interface','FAQ results']){
-  await page.getByRole('button',{name:label,exact:true}).click();
-  const image=page.getByRole('img',{name:'SmartDocs application — '+label});
-  await expect.poll(()=>image.evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
- }
- for(const width of [390,1440]){
-  await page.setViewportSize({width,height:900});
-  for(const [name,selector] of [['portrait','.sculpt'],['jarvis','.project0 .browserFrame']]){
-   const frame=page.locator(selector);
-   await frame.scrollIntoViewIfNeeded();
-   await expect.poll(()=>frame.locator('img').evaluate(el=>(el as HTMLImageElement).naturalWidth)).toBeGreaterThan(0);
-   await frame.screenshot({path:'test-results/'+name+'-'+width+'.png'});
+import { test, expect } from "@playwright/test";
+import AxeBuilder from "@axe-core/playwright";
+test.use({ channel: "chrome", reducedMotion: "reduce" });
+test("Editorial portfolio", async ({ page, context }) => {
+  test.setTimeout(150000);
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  page.on("console", (entry) => {
+    if (entry.type() === "error") errors.push(entry.text());
+  });
+  await page.goto("http://127.0.0.1:3010");
+  await page.evaluate(() => document.fonts.ready);
+  for (const width of [360, 390, 768, 1024, 1440, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    for (const image of await page.locator("main img:visible").all()) {
+      await image.scrollIntoViewIfNeeded();
+      await image.evaluate((el) => (el as HTMLImageElement).decode());
+    }
+    await page.evaluate(() => window.scrollTo(0, 0));
+    await page.screenshot({
+      path: "test-results/" + width + ".png",
+      fullPage: true,
+    });
+    expect(
+      await page.evaluate(
+        () => document.documentElement.scrollWidth <= innerWidth,
+      ),
+    ).toBe(true);
+    for (const section of [
+      "Work",
+      "About",
+      "Experience",
+      "Skills",
+      "Contact",
+      "Home",
+    ]) {
+      if (width < 741) await page.getByLabel("Toggle navigation").click();
+      await page.locator(".links").getByText(section, { exact: true }).click();
+      expect(
+        await page
+          .locator("#" + section.toLowerCase())
+          .evaluate((el) => el.getBoundingClientRect().top),
+      ).toBeGreaterThanOrEqual(60);
+    }
   }
- }
- await expect(page.locator('.sculpt img[src*="sculpture"]')).toHaveCount(0);
- await expect(page.getByRole('link',{name:'Open full-size screenshot'})).toHaveAttribute('href','/images/projects/jarvis.webp');
- await expect(page.locator('.project2 .preview')).toContainText('Conceptual preview');
- await page.getByRole('button',{name:'Ask My Portfolio',exact:true}).click();await page.getByRole('button',{name:'Tell me about JARVIS.'}).click();await expect(page.locator('dialog:modal pre')).toContainText('LiveKit');
- await expect(page.locator('#home')).toContainText('Open to relocation across India');
- await expect(page.locator('#contact')).toContainText('Immediate joiner');
- await page.getByRole('button',{name:'Is he open to relocation across India?'}).click();
- const relocation=page.locator('dialog:modal pre').last();
- for(const phrase of ['Madurai, Tamil Nadu, India','Open to relocation across India','On-site and hybrid','Immediate joiner']) await expect(relocation).toContainText(phrase);
- await page.getByLabel('Question',{exact:true}).fill('AI development tools');await page.getByLabel('Question',{exact:true}).press('Enter');await expect(page.locator('dialog:modal pre').last()).toContainText('Google Antigravity');
- await page.getByLabel('Question',{exact:true}).fill('unrecognized');await page.getByLabel('Question',{exact:true}).press('Enter');await expect(page.locator('dialog:modal')).toContainText('couldn’t match');await page.keyboard.press('Escape');
- await page.getByRole('button',{name:'Developer terminal'}).click();const input=page.getByLabel('Command',{exact:true});for(const command of ['help','whoami','about','skills','projects','experience','education','achievements','certifications','contact','github','linkedin']){await input.fill(command);await input.press('Enter')}await expect(page.locator('dialog:modal pre')).toHaveCount(12);await expect(page.locator('dialog:modal pre').nth(3)).toContainText('OpenAI Codex');await expect(page.locator('dialog:modal pre').nth(2)).toContainText('exploring different approaches to information retrieval');await input.press('ArrowUp');await expect(input).toHaveValue('linkedin');await input.fill('clear');await input.press('Enter');await expect(page.locator('dialog:modal pre')).toHaveCount(0);await page.keyboard.press('Escape');
- await context.grantPermissions(['clipboard-read','clipboard-write']);await page.getByRole('button',{name:'Copy email'}).click();await expect(page.getByText('Copied',{exact:true})).toBeVisible();expect(await page.evaluate(()=>navigator.clipboard.readText())).toBe('vasanthprabhu24@gmail.com');expect(errors).toEqual([]);
+  await expect(page.locator("article")).toHaveCount(2);
+  for (const article of await page.locator("article").all()) {
+    await article.locator("summary").press("Enter");
+    for (const button of await article.locator(".flow button").all()) {
+      await button.press("Enter");
+      await expect(button).toHaveAttribute("aria-pressed", "true");
+    }
+    for (const button of await article
+      .locator("figure .choices button")
+      .all()) {
+      await button.click();
+      await article
+        .locator(".preview img")
+        .evaluate((el) => (el as HTMLImageElement).decode());
+    }
+    await article.locator(".preview").press("Enter");
+    await expect(page.getByRole("dialog")).toBeVisible();
+    await page.keyboard.press("Escape");
+  }
+  await context.grantPermissions(["clipboard-write", "clipboard-read"]);
+  await page.getByLabel("Copy email").click();
+  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
+    "vasanthprabhu24@gmail.com",
+  );
+  const audit = await new AxeBuilder({ page })
+    .withTags(["wcag2a", "wcag2aa", "wcag21aa"])
+    .analyze();
+  console.log(
+    "axe",
+    audit.passes.length,
+    audit.violations.map((v) => [v.id, v.nodes[0].html]),
+    "errors",
+    errors,
+  );
+  expect(audit.violations).toHaveLength(0);
+  expect(errors).toEqual([]);
 });

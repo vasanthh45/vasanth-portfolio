@@ -1,27 +1,165 @@
-'use client';
-import {useState,useEffect,useRef,type ReactNode} from 'react';
-import Image from 'next/image';
-import {motion,useReducedMotion} from 'motion/react';
-import {ArrowUpRight,Menu,X,Copy,Check,Terminal,Send} from 'lucide-react';
-import {portfolio as p} from '../lib/portfolio';
-export function SafeImage({src,alt,fallback}:{src?:string|null;alt:string;fallback?:ReactNode}){const [failed,set]=useState(false);return src&&!failed?<Image className="asset" src={src} width={640} height={540} alt={alt} onError={()=>set(true)}/>:<>{fallback}</>}
-export function Logo(){return <a className="brand" href="#home" aria-label="Vasanth P home"><svg aria-hidden="true" width="42" height="32" viewBox="0 0 50 36"><path d="m2 5 9 25L25 5h14q13 0 7 10-3 5-11 5h-6l-6 10h-7L31 5" stroke="currentColor" fill="none" strokeWidth="3.5" strokeLinejoin="round"/></svg><span>Vasanth P<span className="cyan">.</span></span></a>}
-const sections=['Home','About','Projects','Experience','Skills','Journey','Contact'];
-export function Nav(){const [open,set]=useState(false),[active,select]=useState('home');useEffect(()=>{const update=()=>{const section=sections.map(x=>document.getElementById(x.toLowerCase())).filter(el=>el&&el.getBoundingClientRect().top<=160).pop();select(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4?'contact':section?.id||'home')};update();window.addEventListener('scroll',update,{passive:true});return()=>window.removeEventListener('scroll',update)},[]);return <header><nav onKeyDown={e=>e.key==='Escape'&&set(false)}><Logo/><button className="menu" aria-label="Toggle navigation" aria-expanded={open} onClick={()=>set(!open)}>{open?<X/>:<Menu/>}</button><div className={'navlinks '+(open?'open':'')}>{sections.map(x=><a key={x} aria-current={active===x.toLowerCase()?'location':undefined} href={'#'+x.toLowerCase()} onClick={()=>set(false)}>{x}{x==='Contact'&&<ArrowUpRight size={15}/>}</a>)}</div>{p.sections.guide&&<ConsolePanel/>}</nav></header>}
-export function Sculpture({children}:{children?:ReactNode}){const ref=useRef<HTMLDivElement>(null),reduced=useReducedMotion();return <div className="art" onPointerMove={e=>{if(!reduced&&e.pointerType==='mouse'&&window.innerWidth>768){const b=e.currentTarget.getBoundingClientRect();ref.current?.style.setProperty('transform',`translate(${(e.clientX-b.left-b.width/2)*.035}px,${(e.clientY-b.top-b.height/2)*.035}px)`)}}} onPointerLeave={()=>ref.current?.style.removeProperty('transform')}><div className="portraitStage"><div ref={ref} className="sculpt">{children||<SafeImage src={p.profileImage} alt="Vasanth" fallback={<Image priority src="/icons/sculpture.svg" width={500} height={480} alt="A sculptural knot of ridged electric-blue metal"/>}/>}</div></div></div>}
-export function Reveal({children}:{children:ReactNode}){const reduced=useReducedMotion();return <motion.div initial={false} whileInView={reduced?{}:{y:[8,0]}} viewport={{once:true}} transition={{duration:.45}}>{children}</motion.div>}
-export function ScreenshotGallery({items}:{items:{src:string;label:string}[]}) {
- const [index,select]=useState(0);
- const item=items[index];
- if(!item)return null;
- return <div className="screenshots"><div className="switches" aria-label="SmartDocs screenshots">{items.map((view,i)=><button key={view.src} aria-pressed={i===index} onClick={()=>select(i)}>{view.label}</button>)}</div>
- <figure aria-live="polite"><SafeImage key={item.src} src={item.src} alt={'SmartDocs application — '+item.label} fallback={<p>Screenshot unavailable.</p>}/></figure></div>
+"use client";
+import { useState, useRef, useEffect } from "react";
+import Image from "next/image";
+import { ArrowUpRight, Menu, X, Maximize2, Copy, Check } from "lucide-react";
+import { portfolio as p } from "../lib/portfolio";
+const sections = ["Home", "Work", "About", "Experience", "Skills", "Contact"];
+export function Nav() {
+  const [active, setActive] = useState("home"),
+    [open, toggle] = useState(false);
+  useEffect(() => {
+    const update = () => {
+      const current = sections
+        .map((name) => document.getElementById(name.toLowerCase()))
+        .filter((el) => el && el.getBoundingClientRect().top < 125)
+        .pop();
+      setActive(
+        scrollY + innerHeight >= document.documentElement.scrollHeight - 3
+          ? "contact"
+          : current?.id || "home",
+      );
+    };
+    update();
+    window.addEventListener("scroll", update, { passive: true });
+    return () => window.removeEventListener("scroll", update);
+  }, []);
+  return (
+    <header
+      onKeyDown={(e) => {
+        if (e.key === "Escape") toggle(false);
+      }}
+    >
+      <nav className="wrap">
+        <a className="logo" href="#home" onClick={() => toggle(false)}>
+          <span>VP</span>
+          {p.name}
+        </a>
+        <button
+          className="menu"
+          aria-label="Toggle navigation"
+          aria-expanded={open}
+          onClick={() => toggle(!open)}
+        >
+          {open ? <X /> : <Menu />}
+        </button>
+        <div className={open ? "links open" : "links"}>
+          {sections.map((name) => (
+            <a
+              key={name}
+              href={"#" + name.toLowerCase()}
+              aria-current={
+                active === name.toLowerCase() ? "location" : undefined
+              }
+              onClick={() => toggle(false)}
+            >
+              {name}
+              {name === "Contact" && <ArrowUpRight size={16} />}
+            </a>
+          ))}
+        </div>
+      </nav>
+    </header>
+  );
 }
-export function Compare(){const [i,set]=useState(0),m=p.metrics[i];return <div className="compare"><div className="switches">{p.metrics.map((m,j)=><button type="button" key={m.name} aria-pressed={i===j} onClick={()=>set(j)}>{m.name}</button>)}</div>{['TF-IDF','Word2Vec'].map((name,j)=><div key={name}><small>{name} <strong>{m.unit?m.values[j]+'%':m.values[j].toFixed(2)}</strong></small><div className="track"><i style={{width:(m.values[j]*(m.unit?1:100))+'%'}}/></div></div>)}</div>}
-export function Flow({steps,notes}:{steps:string[];notes:string[]}){const [i,set]=useState(0);return <div><div className="switches">{steps.map((s,j)=><button key={s} aria-pressed={i===j} onClick={()=>set(j)}>{s}</button>)}</div><p aria-live="polite">{notes[i]}</p></div>}
-export function CopyEmail(){const [label,set]=useState('Copy email');return <button className="linebtn" onClick={async()=>{try{await navigator.clipboard.writeText(p.email);set('Copied')}catch{set('Select the email address to copy')}}}>{label==='Copied'?<Check size={15}/>:<Copy size={15}/>}<span aria-live="polite">{label}</span></button>}
-const data:Record<string,string>={whoami:p.name+' · '+p.title,about:p.about.join('\n\n'),skills:Object.entries(p.skills).map(([k,v])=>k+' — '+v.join(', ')).join('\n'),projects:p.projects.map(x=>x.name+' — '+x.title).join('\n'),experience:[p.experience.role,p.experience.company,p.experience.duration,...p.experience.tasks].join('\n'),education:[p.education.degree,p.education.college,'Expected '+p.education.year].join('\n'),achievements:p.awards.map(x=>x.name+' — '+x.issuer).join('\n'),certifications:p.certificates.map(x=>x.name+' — '+x.issuer).join('\n'),contact:[p.email,p.linkedin,p.github,p.location,p.locationStatement,p.workPreference,p.availability].join('\n'),github:p.github,linkedin:p.linkedin};
-const questions=['Who is Vasanth?','What technologies does he know?','What projects has he developed?','Tell me about JARVIS.','Tell me about TeachBack AI.','Does he have internship experience?','What are his achievements?','Is he available for fresher opportunities?','Is he open to relocation across India?','What are his work preferences?','How can I contact him?'];
-function answer(input:string){const s=input.toLowerCase();const proj=p.projects.find(x=>s.includes(x.name.toLowerCase().split(' ')[0]));if(proj)return proj.title+' — '+proj.description+' '+proj.solution;const rules:[RegExp,string][]=[[/contact|email/,data.contact],[/relocat|move|hybrid|on[ -]?site|remote|work preference|work mode|where.*(work|live|based)|location|located/,[p.location,p.locationStatement,p.workPreference,p.availability].join("\n")],[/availab|opportunit|fresher|join|start work|open to internships?/,p.availability],[/technolog|skills|stack|development tools|ai tools|codex|antigravity|claude/,data.skills],[/projects?/,data.projects],[/intern|experience/,data.experience],[/award|achieve/,data.achievements],[/certif/,data.certifications],[/educat|college/,data.education],[/who is vasanth|about vasanth|introduce/,data.about]];return rules.find(([r])=>r.test(s))?.[1]||'I couldn’t match that question to the portfolio. Try one of the suggested questions.'}
-export function ConsolePanel({terminal=false}:{terminal?:boolean}){const dialog=useRef<HTMLDialogElement>(null),end=useRef<HTMLDivElement>(null),[q,set]=useState(''),[rows,add]=useState<[string,string][]>([]),history=useRef<string[]>([]),index=useRef(0);function run(value:string){const v=value.trim();if(!v)return;history.current.push(v);index.current=history.current.length;const k=v.toLowerCase();if(terminal&&k==='clear')add([]);else add(r=>[...r,[v,terminal?(k==='help'?['help',...Object.keys(data),'clear'].join(' · '):Object.hasOwn(data,k)?data[k]:'Unknown command. Type help for available commands.'):answer(v)]]);set('')}useEffect(()=>{end.current?.scrollIntoView({block:'nearest'})},[rows]);return <><button className={terminal?'linebtn':'guideTrigger'} onClick={()=>dialog.current?.showModal()}>{terminal?<Terminal size={17}/>:<i className="miniOrb"/>}{terminal?'Developer terminal':'Ask My Portfolio'}</button><dialog ref={dialog} aria-label={terminal?'Developer terminal':'Ask My Portfolio'}><div className="panelHead"><strong>{terminal?'Developer terminal':'Ask My Portfolio'}</strong><button aria-label="Close panel" onClick={()=>dialog.current?.close()}><X size={20}/></button></div><p>{terminal?'Type help to list commands. Use ↑ and ↓ for history.':'An interactive guide using local portfolio data and keyword matching.'}</p><div className="messages">{!terminal&&<div className="suggest">{questions.map(x=><button onClick={()=>run(x)} key={x}>{x}</button>)}</div>}{rows.map(([a,b],i)=><div key={i}><b>{a}</b><pre>{b}</pre></div>)}<div ref={end}/></div><form onSubmit={e=>{e.preventDefault();run(q)}}><input aria-label={terminal?'Command':'Question'} placeholder={terminal?'Enter command…':'Ask about Vasanth…'} value={q} onChange={e=>set(e.target.value)} onKeyDown={e=>{if(!terminal||!['ArrowUp','ArrowDown'].includes(e.key))return;e.preventDefault();index.current=Math.max(0,Math.min(history.current.length,index.current+(e.key==='ArrowUp'?-1:1)));set(history.current[index.current]||'')}}/><button aria-label="Submit"><Send size={17}/></button></form></dialog></>}
-
+export function Gallery({
+  images,
+  name,
+}: {
+  images: string[][];
+  name: string;
+}) {
+  const [selected, set] = useState(0),
+    dialog = useRef<HTMLDialogElement>(null);
+  const [file, label] = images[selected],
+    src = "/images/projects/" + file + ".webp",
+    mock = file.includes("answer");
+  const dimensions: Record<string, [number, number]> = {
+    jarvis: [1432, 825],
+    desktop: [1280, 850],
+    "desktop-answer": [1280, 1120],
+    mobile: [390, 844],
+    "mobile-answer": [390, 1430],
+  };
+  const [width, height] = dimensions[file];
+  const alt = name + " — " + label + (mock ? " (mock response)" : "");
+  return (
+    <figure>
+      <button
+        className="preview"
+        aria-label={"Enlarge " + alt}
+        onClick={() => dialog.current?.showModal()}
+      >
+        <Image unoptimized src={src} width={width} height={height} alt={alt} />
+        <Maximize2 />
+      </button>
+      {images.length > 1 && (
+        <div className="choices">
+          {images.map(([key, text], i) => (
+            <button
+              key={key}
+              aria-pressed={i === selected}
+              onClick={() => set(i)}
+            >
+              {text}
+            </button>
+          ))}
+        </div>
+      )}
+      {mock && (
+        <figcaption>Mock response for interface demonstration.</figcaption>
+      )}
+      <dialog ref={dialog} aria-label={alt}>
+        <div className="bar">
+          <a href={src} target="_blank" rel="noopener noreferrer">
+            Full resolution ↗
+          </a>
+          <button
+            aria-label="Close screenshot"
+            onClick={() => dialog.current?.close()}
+          >
+            <X />
+          </button>
+        </div>
+        <Image unoptimized src={src} width={width} height={height} alt={alt} />
+        {mock && <p>Mock response for interface demonstration.</p>}
+      </dialog>
+    </figure>
+  );
+}
+export function Flow({ steps }: { steps: string[][] }) {
+  const [selected, set] = useState(0);
+  return (
+    <div>
+      <div className="choices flow">
+        {steps.map(([label], i) => (
+          <button
+            key={label}
+            aria-pressed={i === selected}
+            onClick={() => set(i)}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+      <p aria-live="polite">{steps[selected][1]}</p>
+    </div>
+  );
+}
+export function CopyEmail() {
+  const [copied, set] = useState(false);
+  return (
+    <button
+      aria-label={copied ? "Copied" : "Copy email"}
+      onClick={async () => {
+        try {
+          await navigator.clipboard.writeText(p.email);
+          set(true);
+        } catch {
+          window.prompt("Copy email", p.email);
+        }
+      }}
+    >
+      {copied ? <Check /> : <Copy />}
+    </button>
+  );
+}

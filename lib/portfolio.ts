@@ -1,20 +1,203 @@
-export interface Credential {name:string; issuer:string; image?:string; id?:string; url?:string}
-export interface Project {name:string; title:string; category:string; description:string; problem:string; solution:string; tech:string[]; features:string[]; flow:string[]; learning:string; image?:string; repo?:string}
-export const projects:Project[]=[
- {name:"JARVIS",repo:"https://github.com/vasanthh45/JARVIS-AI-Voice-Assistant",image:"/images/projects/jarvis.webp",title:"Real-Time AI Voice Assistant",category:"Artificial intelligence / Real-time applications",description:"A Python agent connects LiveKit audio to Gemini Live, handles interruptions and calls weather and search tools during a conversation.",problem:"Spoken conversations need to accommodate interruptions and questions that depend on current information.",solution:"The repository implements a LiveKit voice agent using Gemini Realtime, OpenWeather and Google Search. The screenshot shows the separate local application interface before a voice session starts.",tech:["Python","LiveKit Agents","Gemini Realtime API","Google GenAI","OpenWeather"],features:["Spoken input and responses","Interruption handling","Automatic speech activity detection","Weather lookup","Google Search integration"],flow:["User Voice","LiveKit Audio","Gemini Realtime","Voice Response"],learning:"Connecting streaming audio, session state and tool calls taught me to think about the full conversation lifecycle."},
- {name:"SmartDocs",repo:"https://github.com/vasanthh45/SmartDocs",title:"Banking FAQ Semantic Search",category:"Information retrieval / NLP",description:"A FastAPI search engine ranks 1,000 banking FAQs using TF-IDF and cosine similarity.",problem:"A user’s question can use different wording from the FAQ that answers it.",solution:"The backend vectorizes the query and ranks FAQs by cosine similarity. A separate Word2Vec experiment was evaluated against the same 20 test queries.",tech:["Python","FastAPI","HTML","CSS","JavaScript","TF-IDF","Word2Vec"],features:["1,000 banking FAQs","Similarity-based retrieval","Retrieval approach comparison","Evaluation using retrieval metrics","Web search interface"],flow:["User Query","Text Processing","Similarity Calculation","Ranked FAQ Results"],learning:"TF-IDF performed better on this dataset. Comparing first-result accuracy with recall showed how often a relevant answer appeared further down the list."},
- {name:"TeachBack AI",title:"Intelligent Learning Assistant",category:"Generative AI / Educational technology",description:"A Streamlit learning assistant that uses Gemini to evaluate a learner’s explanation and turn gaps in understanding into practice questions.",problem:"Familiarity with a lesson can feel like understanding until a learner tries to explain it.",solution:"Gemini generates a lesson and evaluates the learner’s explanation, then suggests feedback and practice.",tech:["Python","Streamlit","Google Gemini API","google-genai"],features:["Topic and learning-level selection","Generated lessons","Examples and real-world applications","Explanation evaluation","Understanding scores","Knowledge-gap identification","Personalized feedback","Confidence versus understanding","Personalized practice questions"],flow:["Learn","Teach Back","Evaluate","Confidence Check","Practice"],learning:"Designing the feedback loop helped me connect lesson generation, explanation evaluation and targeted practice.",repo:"https://github.com/vasanthh45/teachback-ai"}];
-export const portfolio={
- name:"Vasanth P",title:"Software Developer & AI Enthusiast",location:"Madurai, Tamil Nadu, India",locationStatement:"Based in Madurai · Open to relocation across India",workPreference:"On-site and hybrid",email:"vasanthprabhu24@gmail.com",github:"https://github.com/vasanthh45",linkedin:"https://www.linkedin.com/in/vasanth-cse/",availability:"Immediate joiner, open to internships and fresher opportunities.",languages:["English","Tamil"],
- intro:"I'm a final-year Computer Science and Engineering student passionate about software development and artificial intelligence. I enjoy understanding how technology works and turning ideas into practical applications.",
- about:["I'm a final-year Computer Science and Engineering student from Madurai. I enjoy building Python applications where backend development meets AI, from connecting voice assistants to external tools to exploring different approaches to information retrieval.","I like understanding how things work, solving problems and learning through practical projects. I'm looking forward to applying my skills, working with experienced developers and continuing to grow as a software developer."],
- qualities:["Curious by nature","Adaptable and willing to learn","Focused on practical problem-solving"],
- experience:{role:"Web Development Intern",company:"Futurik Technologies",location:"Madurai, Tamil Nadu",duration:"15 days",tasks:["Developed responsive web pages using HTML and CSS according to project requirements.","Debugged layout and functionality issues, improving the usability of the application."],skills:["HTML","CSS","Responsive web design","Debugging","Problem-solving"]},
- skills:{"Programming languages":["Python","SQL","JavaScript"],"Backend development":["FastAPI","Flask","REST APIs"],"Frontend development":["HTML","CSS","JavaScript"],"Artificial intelligence & machine learning":["Generative AI","Large Language Models","Retrieval-Augmented Generation","Prompt Engineering","Scikit-learn"],"Libraries & frameworks":["NumPy","Pandas","Streamlit"],"Database":["MySQL"],"Developer tools":["Git","GitHub","VS Code","LiveKit"],"AI-Assisted Development Tools":["OpenAI Codex","Claude","Google Antigravity"]},
- education:{degree:"Bachelor of Engineering — Computer Science and Engineering",college:"Kamaraj College of Engineering and Technology (Autonomous)",year:2027},
- awards:[{name:"Best Presenter Award",issuer:"Excellence in Presentation Skills — RYLA 2025"},{name:"Achiever Award",issuer:"KCET Achievers' Day 2025"}] as Credential[],
- certificates:[{name:"Agentic AI Certified Foundations Associate",issuer:"Oracle"},...["Prompt Engineering","Python for Data Science","Machine Learning Foundation"].map(name=>({name,issuer:"Infosys Springboard"}))] as Credential[],
- profileImage:"/images/profile/vasanth-3d.webp" as string|null,sections:{guide:true,terminal:true},projects,
- contact:"I'm currently looking for opportunities in software development, Python development, backend development and artificial intelligence. I'm excited to learn from experienced developers, contribute to real-world projects and grow as a software professional.",
- metrics:[{name:"Top-1 accuracy",values:[35,5],unit:"%"},{name:"Recall@5",values:[70,10],unit:"%"},{name:"MRR",values:[0.50,0.06],unit:""}]
+export const portfolio = {
+  name: "Vasanth P",
+  title: "Software Developer | Applied AI",
+  location: "Madurai, Tamil Nadu, India",
+  locationStatement: "Based in Madurai · Open to relocation across India",
+  workPreference: "On-site and hybrid",
+  email: "vasanthprabhu24@gmail.com",
+  github: "https://github.com/vasanthh45",
+  linkedin: "https://www.linkedin.com/in/vasanth-cse/",
+  availability:
+    "Immediate joiner, open to internships and fresher opportunities.",
+  languages: ["English", "Tamil"],
+  intro:
+    "I'm a final-year Computer Science and Engineering student focused on Python development, backend systems and applied artificial intelligence. I build practical applications that combine software engineering with intelligent systems.",
+  about: [
+    "I’m a final-year Computer Science and Engineering student in Madurai. I’m interested in how software retrieves information, works with external tools and turns the results into useful answers.",
+    "I start with a practical question, build a small working version and test where it falls short. I’m looking for a team where I can learn from experienced engineers and contribute to software people use.",
+  ],
+  experience: {
+    role: "Web Development Intern",
+    company: "Futurik Technologies",
+    location: "Madurai, Tamil Nadu",
+    duration: "15 days",
+    tasks: [
+      "Developed responsive web pages using HTML and CSS according to project requirements.",
+      "Debugged layout and functionality issues, improving the usability of the application.",
+    ],
+    skills: [
+      "HTML",
+      "CSS",
+      "Responsive web design",
+      "Debugging",
+      "Problem-solving",
+    ],
+  },
+  skills: {
+    Programming: ["Python", "SQL", "JavaScript (Basic)"],
+    "Backend development": ["FastAPI", "Flask", "REST APIs"],
+    Frontend: ["HTML", "CSS"],
+    "Artificial intelligence": [
+      "Generative AI",
+      "LLMs",
+      "RAG",
+      "AI Agents",
+      "Prompt Engineering",
+      "Tool Calling",
+    ],
+    "Retrieval and evaluation": [
+      "Embeddings",
+      "FAISS",
+      "MiniLM",
+      "Vector Search",
+      "Response Validation",
+    ],
+    "Data and machine learning": [
+      "Pandas",
+      "NumPy",
+      "Scikit-learn",
+      "ML Fundamentals",
+    ],
+    "AI models and APIs": [
+      "Google Gemini",
+      "Groq API",
+      "Hugging Face Embedding Models",
+    ],
+    "Frameworks and tools": [
+      "Streamlit",
+      "LiveKit Agents",
+      "Git",
+      "GitHub",
+      "Pytest",
+      "MySQL",
+      "JSON",
+      "VS Code",
+    ],
+    "AI-assisted development tools": [
+      "OpenAI Codex",
+      "Claude",
+      "Google Antigravity",
+    ],
+  },
+  education: {
+    degree: "Bachelor of Engineering — Computer Science and Engineering",
+    college: "Kamaraj College of Engineering and Technology (Autonomous)",
+    year: 2027,
+  },
+  awards: [
+    {
+      name: "Best Presenter Award",
+      issuer: "Excellence in Presentation Skills — RYLA 2025",
+    },
+    { name: "Achiever Award", issuer: "KCET Achievers' Day 2025" },
+  ],
+  certificates: [
+    { name: "Agentic AI Certified Foundations Associate", issuer: "Oracle" },
+    ...[
+      "Prompt Engineering",
+      "Python for Data Science",
+      "Machine Learning Foundation",
+    ].map((name) => ({ name, issuer: "Infosys Springboard" })),
+  ],
+  profileImage: "/images/profile/vasanth.webp",
 };
+export const projects = [
+  {
+    name: "JARVIS",
+    title: "Real-Time AI Voice Assistant",
+    description:
+      "A browser-based assistant that handles spoken questions, shows live captions and calls weather and search tools during a conversation.",
+    repo: "https://github.com/vasanthh45/JARVIS-AI-Voice-Assistant",
+    images: [["jarvis", "Voice console"]],
+    tech: [
+      "Python",
+      "FastAPI",
+      "LiveKit",
+      "Gemini Live API",
+      "JavaScript",
+      "OpenWeather",
+      "Tavily",
+    ],
+    problem:
+      "A voice assistant needs to stop when someone interrupts and look up changing information without making the speaker switch to a separate search interface.",
+    solution:
+      "FastAPI issues room access tokens so credentials stay on the server. A Python agent handles conversation and tool calls separately from the browser UI. Time limits and idle cleanup bound each session.",
+    flow: [
+      [
+        "Browser",
+        "The JavaScript client requests a token from FastAPI, captures microphone input and displays captions.",
+      ],
+      ["LiveKit", "A room carries audio between the browser and the worker."],
+      [
+        "Python agent",
+        "The agent manages the session, interruptions and external tool calls.",
+      ],
+      [
+        "Gemini Live",
+        "The model processes speech and generates spoken responses using the available tool results.",
+      ],
+      [
+        "External tools",
+        "The agent can call OpenWeather or use Tavily for web search, then feed results back into the conversation.",
+      ],
+    ],
+    results:
+      "The repository includes mocked checks for weather responses, provider failures, room isolation and token limits. Live latency and interruption quality still depend on the network and providers.",
+  },
+  {
+    name: "SupportLens",
+    title: "RAG-Powered Technical Support Assistant",
+    description:
+      "A technical support assistant that searches OPNsense documentation and checks the evidence behind each cited answer.",
+    repo: "https://github.com/vasanthh45/supportlens",
+    demo: "https://supportlens.streamlit.app/",
+    images: [
+      ["desktop", "Desktop"],
+      ["desktop-answer", "Desktop answer"],
+      ["mobile", "Mobile"],
+      ["mobile-answer", "Mobile answer"],
+    ],
+    tech: [
+      "Python",
+      "Streamlit",
+      "Sentence Transformers",
+      "MiniLM",
+      "FAISS",
+      "Groq API",
+      "GPT-OSS-20B",
+    ],
+    problem:
+      "A plausible networking instruction can disrupt a connection. I wanted readers to be able to trace a recommendation back to the relevant section of an official guide.",
+    solution:
+      "Five official OPNsense HTML guides become 50 section-aware chunks. Each keeps its source metadata. Normalized vectors let FAISS rank passages by cosine similarity. The system can return a partial answer, refuse unsupported questions and flag potentially disruptive steps.",
+    flow: [
+      ["Question", "A reader asks a technical question in Streamlit."],
+      [
+        "MiniLM",
+        "Sentence Transformers encodes the question with all-MiniLM-L6-v2 into 384 dimensions.",
+      ],
+      [
+        "FAISS",
+        "IndexFlatIP searches the indexed documentation using normalized vectors.",
+      ],
+      [
+        "Top 3 passages",
+        "The three highest-ranked passages supply context and source identifiers for the prompt.",
+      ],
+      [
+        "Generation",
+        "Groq runs GPT-OSS-20B to generate a structured JSON response grounded in those passages.",
+      ],
+      [
+        "Validation",
+        "Python checks cited IDs and quoted evidence against the retrieved text. Valid quotes alone cannot prove the recommendation is correct.",
+      ],
+      [
+        "Answer",
+        "The interface displays the response with source links built from local metadata.",
+      ],
+    ],
+    results:
+      "The repository reports 53 automated tests passing locally with Groq mocked. Live evaluations used different question sets. The baseline had 19 fully correct answers out of 30, with Recall@3 of 22/22 eligible questions. Separate verification had 5 fully correct answers out of 10, with Recall@3 of 6/8. Retrieval missed evidence and some answers were incorrect.",
+  },
+];
