@@ -4,7 +4,7 @@ import "./style.css";
 const site =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://vasanth-portfolio-gamma.vercel.app";
-const title = "Vasanth P | Software Developer & Applied AI";
+const title = "Vasanth P | Software Developer | Python, Backend & AI";
 const description =
   "Explore Vasanth P's portfolio, featuring software development, Python, artificial intelligence projects, web development internship experience and technical skills.";
 export const metadata: Metadata = {

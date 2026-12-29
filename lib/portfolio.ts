@@ -1,6 +1,6 @@
 export const portfolio = {
   name: "Vasanth P",
-  title: "Software Developer | Applied AI",
+  title: "Software Developer | Python, Backend & AI",
   location: "Madurai, Tamil Nadu, India",
   locationStatement: "Based in Madurai · Open to relocation across India",
   workPreference: "On-site and hybrid",
@@ -11,10 +11,10 @@ export const portfolio = {
     "Immediate joiner, open to internships and fresher opportunities.",
   languages: ["English", "Tamil"],
   intro:
-    "I'm a final-year Computer Science and Engineering student focused on Python development, backend systems and applied artificial intelligence. I build practical applications that combine software engineering with intelligent systems.",
+    "I'm a final-year Computer Science and Engineering student building Python applications and AI-powered systems. My focus is on backend logic, practical problem-solving and understanding why a solution works.",
   about: [
-    "I’m a final-year Computer Science and Engineering student in Madurai. I’m interested in how software retrieves information, works with external tools and turns the results into useful answers.",
-    "I start with a practical question, build a small working version and test where it falls short. I’m looking for a team where I can learn from experienced engineers and contribute to software people use.",
+    "I'm based in Madurai, where I'm finishing my computer science degree. With JARVIS, I worked on what happens when someone interrupts a voice assistant. With SupportLens, I explored what happens when a model has the right document but gives the wrong answer.",
+    "Both projects drew me toward backend engineering. I want to work on the parts of a system that handle unexpected inputs, external services and failures.",
   ],
   experience: {
     role: "Web Development Intern",

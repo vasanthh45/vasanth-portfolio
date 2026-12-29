@@ -1,6 +1,6 @@
-# Vasanth P · Software Developer | Applied AI
+# Vasanth P · Software Developer | Python, Backend & AI
 
-Local editorial redesign of the Next.js portfolio. The two engineering case studies cover JARVIS and SupportLens. The gallery labels the mocked responses in both SupportLens answer screenshots.
+Engineering in Progress, a local editorial redesign of the Next.js portfolio. The two engineering case studies cover JARVIS and SupportLens. The gallery labels the mocked responses in both SupportLens answer screenshots.
 
 ## Development
 
