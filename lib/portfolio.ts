@@ -1,20 +1,23 @@
 export const portfolio = {
   name: "Vasanth P",
-  title: "Software Developer | Python, Backend & AI",
+  title: "Software Engineer | Python & AI",
   location: "Madurai, Tamil Nadu, India",
-  locationStatement: "Based in Madurai · Open to relocation across India",
+  locationStatement:
+    "Based in Madurai, India · Open to relocation across India",
   workPreference: "On-site and hybrid",
   email: "vasanthprabhu24@gmail.com",
+  phone: "+91 63802 69037",
   github: "https://github.com/vasanthh45",
   linkedin: "https://www.linkedin.com/in/vasanth-cse/",
   availability:
-    "Immediate joiner, open to internships and fresher opportunities.",
+    "Available to join immediately · Open to internships and fresher opportunities",
   languages: ["English", "Tamil"],
   intro:
-    "I'm a final-year Computer Science and Engineering student building Python applications and AI-powered systems. My focus is on backend logic, practical problem-solving and understanding why a solution works.",
+    "I'm a final-year Computer Science and Engineering student focused on software development, Python and artificial intelligence. I build practical applications with an emphasis on problem-solving, thoughtful technical decisions and continuous improvement.",
   about: [
-    "I'm based in Madurai, where I'm finishing my computer science degree. With JARVIS, I worked on what happens when someone interrupts a voice assistant. With SupportLens, I explored what happens when a model has the right document but gives the wrong answer.",
-    "Both projects drew me toward backend engineering. I want to work on the parts of a system that handle unexpected inputs, external services and failures.",
+    "I'm interested in building software that solves practical problems. Working on different projects has helped me understand how technologies work together, evaluate solutions and handle unexpected situations.",
+    "I value clear communication, adaptability and continuous learning. My approach to problem-solving is to understand the requirements, explore possible solutions and make informed decisions.",
+    "As a first-generation graduate in the making, I value the opportunity to learn, take responsibility and grow. I'm looking forward to contributing to meaningful projects and developing my skills as a software engineer.",
   ],
   experience: {
     role: "Web Development Intern",
@@ -35,45 +38,44 @@ export const portfolio = {
   },
   skills: {
     Programming: ["Python", "SQL", "JavaScript (Basic)"],
-    "Backend development": ["FastAPI", "Flask", "REST APIs"],
+    "Backend Development": ["FastAPI", "Flask", "REST APIs"],
     Frontend: ["HTML", "CSS"],
-    "Artificial intelligence": [
-      "Generative AI",
+    "Generative AI": [
       "LLMs",
       "RAG",
       "AI Agents",
       "Prompt Engineering",
       "Tool Calling",
     ],
-    "Retrieval and evaluation": [
+    "Retrieval and Evaluation": [
       "Embeddings",
       "FAISS",
       "MiniLM",
       "Vector Search",
       "Response Validation",
     ],
-    "Data and machine learning": [
+    "Data and Machine Learning": [
       "Pandas",
       "NumPy",
       "Scikit-learn",
       "ML Fundamentals",
     ],
-    "AI models and APIs": [
+    "AI Models and APIs": [
       "Google Gemini",
       "Groq API",
       "Hugging Face Embedding Models",
     ],
-    "Frameworks and tools": [
+    "Frameworks and Developer Tools": [
       "Streamlit",
       "LiveKit Agents",
       "Git",
       "GitHub",
       "Pytest",
-      "MySQL",
       "JSON",
       "VS Code",
     ],
-    "AI-assisted development tools": [
+    Database: ["MySQL"],
+    "AI-assisted Development Tools": [
       "OpenAI Codex",
       "Claude",
       "Google Antigravity",
@@ -87,7 +89,7 @@ export const portfolio = {
   awards: [
     {
       name: "Best Presenter Award",
-      issuer: "Excellence in Presentation Skills — RYLA 2025",
+      issuer: "Excellence in Presentation Skills, RYLA 2025",
     },
     { name: "Achiever Award", issuer: "KCET Achievers' Day 2025" },
   ],
@@ -106,7 +108,7 @@ export const projects = [
     name: "JARVIS",
     title: "Real-Time AI Voice Assistant",
     description:
-      "A browser-based assistant that handles spoken questions, shows live captions and calls weather and search tools during a conversation.",
+      "A real-time voice assistant with live captions, interruption handling, weather lookups and optional web search.",
     repo: "https://github.com/vasanthh45/JARVIS-AI-Voice-Assistant",
     images: [["jarvis", "Voice console"]],
     tech: [
@@ -121,7 +123,7 @@ export const projects = [
     problem:
       "A voice assistant needs to stop when someone interrupts and look up changing information without making the speaker switch to a separate search interface.",
     solution:
-      "FastAPI issues room access tokens so credentials stay on the server. A Python agent handles conversation and tool calls separately from the browser UI. Time limits and idle cleanup bound each session.",
+      "FastAPI issues a token for a single room. The browser sends audio directly through LiveKit. A Python agent manages Gemini Live and tool calls, ends idle sessions and limits browser sessions to five minutes.",
     flow: [
       [
         "Browser",
@@ -142,7 +144,7 @@ export const projects = [
       ],
     ],
     results:
-      "The repository includes mocked checks for weather responses, provider failures, room isolation and token limits. Live latency and interruption quality still depend on the network and providers.",
+      "The repository documents tests using mock responses for weather responses, provider failures, room isolation and token limits. Live latency and interruption quality still depend on the network and providers.",
   },
   {
     name: "SupportLens",
@@ -198,6 +200,6 @@ export const projects = [
       ],
     ],
     results:
-      "The repository reports 53 automated tests passing locally with Groq mocked. Live evaluations used different question sets. The baseline had 19 fully correct answers out of 30, with Recall@3 of 22/22 eligible questions. Separate verification had 5 fully correct answers out of 10, with Recall@3 of 6/8. Retrieval missed evidence and some answers were incorrect.",
+      "The repository reports 53 automated tests passing locally with Groq mocked. Two live evaluations used different question sets. Recall@3 measures how often the expected evidence appeared in the top three passages. The baseline had 19 fully correct answers out of 30, with Recall@3 of 22/22 eligible questions. Separate verification had 5 fully correct answers out of 10, with Recall@3 of 6/8. Retrieval missed evidence and some answers were incorrect.",
   },
 ];

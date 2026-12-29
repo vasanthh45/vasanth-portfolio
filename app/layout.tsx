@@ -4,9 +4,9 @@ import "./style.css";
 const site =
   process.env.NEXT_PUBLIC_SITE_URL ||
   "https://vasanth-portfolio-gamma.vercel.app";
-const title = "Vasanth P | Software Developer | Python, Backend & AI";
+const title = "Vasanth P | Software Engineer — Python & AI";
 const description =
-  "Explore Vasanth P's portfolio, featuring software development, Python, artificial intelligence projects, web development internship experience and technical skills.";
+  "Explore Vasanth P’s software engineering work in Python and AI, including the JARVIS voice assistant and SupportLens technical support system.";
 export const metadata: Metadata = {
   title,
   description,
@@ -30,7 +30,12 @@ export default function Layout({ children }: { children: React.ReactNode }) {
               name: p.name,
               email: p.email,
               sameAs: [p.github, p.linkedin],
-              homeLocation: { "@type": "Place", name: p.location },
+              jobTitle: "Software Engineer",
+              knowsAbout: [
+                "Software engineering",
+                "Python",
+                "Artificial intelligence",
+              ],
               url: site,
             }),
           }}

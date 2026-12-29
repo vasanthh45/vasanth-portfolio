@@ -8,7 +8,16 @@ test("Editorial portfolio", async ({ page, context }) => {
   page.on("console", (entry) => {
     if (entry.type() === "error") errors.push(entry.text());
   });
-  await page.goto("http://127.0.0.1:3010");
+  const url = process.env.PORTFOLIO_TEST_URL || "http://127.0.0.1:3010";
+  await page.goto(url);
+  await expect(page).toHaveTitle("Vasanth P | Software Engineer — Python & AI");
+  await expect(page.locator("#home")).toContainText("Software Engineer | Python & AI");
+  await expect(page.locator("article h3")).toHaveText(["JARVIS", "SupportLens"]);
+  await expect(page.locator("a[href^='tel:']")).toHaveCount(1);
+  await expect(page.locator("#contact a[href^='tel:']")).toHaveAttribute("href", "tel:+916380269037");
+  await expect(page.locator("#contact a[href^='mailto:']")).toHaveAttribute("href", "mailto:vasanthprabhu24@gmail.com");
+  await expect(page.locator("#contact a[href*='linkedin.com']")).toHaveAttribute("href", "https://www.linkedin.com/in/vasanth-cse/");
+  await expect(page.locator("#contact a[href*='github.com']")).toHaveAttribute("href", "https://github.com/vasanthh45");
   await page.evaluate(() => document.fonts.ready);
   for (const width of [360, 390, 768, 1024, 1440, 1920]) {
     await page.setViewportSize({ width, height: 900 });

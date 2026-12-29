@@ -589,6 +589,11 @@ ul {
   margin-top: 26px;
   gap: 14px;
 }
+.email .phone {
+  margin-inline-start: clamp(0px, 5vw - 36px, 36px);
+  white-space: nowrap;
+  gap: 10px;
+}
 footer {
   padding: 18px 0;
 }

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import {
   ArrowDown,
+  Phone,
   ArrowUpRight,
   ArrowUp,
   Github,
@@ -21,16 +22,16 @@ function External({ url, label }: { url: string; label: string }) {
     </a>
   );
 }
-function Social() {
+function Social({ contact = false }: { contact?: boolean }) {
   return (
     <div className="social">
       <a href={p.github} target="_blank" rel="noopener noreferrer">
         <Github size={17} />
-        GitHub
+        {contact ? "View GitHub" : "GitHub"}
       </a>
       <a href={p.linkedin} target="_blank" rel="noopener noreferrer">
         <Linkedin size={17} />
-        LinkedIn
+        {contact ? "Connect on LinkedIn" : "LinkedIn"}
       </a>
     </div>
   );
@@ -42,7 +43,7 @@ function Project({ project }: { project: (typeof projects)[number] }) {
         <div className="label">
           {project.demo
             ? "Document retrieval / RAG"
-            : "Voice systems / Real time"}
+            : "Real-time voice systems"}
         </div>
         <h3>{project.name}</h3>
         <h4>{project.title}</h4>
@@ -141,11 +142,11 @@ export default function Home() {
             </div>
             <div className="status">
               <strong>Available immediately</strong>
-              <p>Internships &amp; fresher roles</p>
+              <p>Open to internships and fresher opportunities</p>
             </div>
           </div>
           <h1>
-            Understanding the problem.
+            Understanding the problem.{" "}
             <span>
               <CornerDownRight aria-hidden="true" strokeWidth={1.75} />
               Engineering the solution.
@@ -213,12 +214,8 @@ export default function Home() {
         </section>
         <div className="wrap">
           <section id="about">
-            <div className="label">About / Madurai, India</div>
-            <h2>
-              What happens after
-              <br />
-              the first working demo?
-            </h2>
+            <div className="label">About me</div>
+            <h2>More than making it work.</h2>
             <div>
               {p.about.map((t) => (
                 <p key={t}>{t}</p>
@@ -243,10 +240,10 @@ export default function Home() {
               </div>
               <div>
                 <GraduationCap />
-                <small>Expected {p.education.year}</small>
+                <small>Expected graduation: {p.education.year}</small>
                 <h3>{p.education.degree}</h3>
                 <p>{p.education.college}</p>
-                <p>{p.languages.join(" / ")}</p>
+                <p>Languages: {p.languages.join(" and ")}</p>
               </div>
             </div>
             <div className="recognition">
@@ -294,17 +291,30 @@ export default function Home() {
           <div className="wrap">
             <div className="label">Contact</div>
             <h2>Let’s talk software.</h2>
+            <p>
+              Thanks for stopping by. Interested in my work? I’d be happy to
+              connect.
+            </p>
             <div className="email">
-              <a href={"mailto:" + p.email}>{p.email}</a>
+              <a
+                aria-label={"Send an email to " + p.email}
+                href={"mailto:" + p.email}
+              >
+                {p.email}
+              </a>
               <CopyEmail />
+              <a className="phone" href={"tel:" + p.phone.replaceAll(" ", "")}>
+                <Phone size={21} aria-hidden="true" />
+                {p.phone}
+              </a>
             </div>
             <div className="closing">
               <p>
-                {p.availability}
+                {p.availability} · {p.workPreference}
                 <br />
-                {p.locationStatement} · {p.workPreference}
+                {p.locationStatement}
               </p>
-              <Social />
+              <Social contact />
             </div>
           </div>
         </section>
