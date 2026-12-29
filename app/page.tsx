@@ -157,7 +157,7 @@ export default function Home() {
             <div>
               <div className="actions">
                 <a href="#work" className="primary">
-                  Selected work <ArrowDown size={18} />
+                  View projects <ArrowDown size={18} />
                 </a>
                 <a href="#contact">
                   Contact <ArrowUpRight size={17} />

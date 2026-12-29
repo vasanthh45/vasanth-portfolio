@@ -319,6 +319,8 @@ h1 svg {
   flex-wrap: wrap;
 }
 .primary {
+  min-width: 11.305em;
+  justify-content: space-between;
   background: var(--blue);
   color: white !important;
   padding: 13px 18px;
